@@ -7,8 +7,8 @@ else
 end
 
 return {
-  'williamboman/mason.nvim',
-  event = { 'BufReadPost', 'BufNewFile', 'VimEnter' },
+  'mason-org/mason.nvim',
+  lazy = false,
   config = function()
     require('mason').setup {
       pip = {

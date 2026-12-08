@@ -1,21 +1,4 @@
-local everforest_palette = {
-  bg0      = "#2d353b", -- hard background
-  bg1      = "#343f44",
-  bg2      = "#3d484d",
-  fg       = "#d3c6aa",
-  red      = "#e67e80",
-  orange   = "#e69875",
-  yellow   = "#d8a657",
-  green    = "#a7c080",
-  aqua     = "#83c092",
-  blue     = "#7fbbb3",
-  purple   = "#d699b6",
-  grey     = "#859289",
-}
-
 local utils = require 'heirline.utils'
--- local palette = require('catppuccin.palettes').get_palette 'mocha'
-local palette = everforest_palette
 local components = require 'custom.config.heirline.components'
 
 -- a nice "x" button to close the buffer
@@ -27,7 +10,8 @@ local TablineCloseButton = {
   {
     provider = '✗ ',
     hl = function(self)
-      return { fg = self.is_active and palette.text or palette.surface2, bold = self.is_active or self.is_visible, italic = self.is_active }
+      local group = self.is_active and 'Normal' or 'TabLine'
+      return { fg = utils.get_highlight(group).fg, bold = self.is_active or self.is_visible, italic = self.is_active }
     end,
     on_click = {
       callback = function(_, minwid)
@@ -49,9 +33,9 @@ local TablineBufferLeftIndicator = {
   provider = '┃ ',
   hl = function(self)
     if self.is_active then
-      return { fg = palette.yellow, bold = true }
+      return { fg = utils.get_highlight('DiagnosticWarn').fg, bold = true }
     else
-      return { fg = palette.surface2, bold = false }
+      return { fg = utils.get_highlight('TabLine').fg, bold = false }
     end
   end,
 }
@@ -105,7 +89,6 @@ local TabLineOffset = {
 
     if vim.bo[bufnr].filetype == 'neo-tree' then
       self.title = ''
-      self.hl = { bg = palette.base }
       return true
       -- elseif vim.bo[bufnr].filetype == "TagBar" then
       --     ...

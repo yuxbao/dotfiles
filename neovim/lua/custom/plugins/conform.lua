@@ -13,12 +13,12 @@ return {
     end, { desc = 'Toggle autoformatting' })
   end,
   event = { 'BufWritePre', 'InsertEnter' },
-  cmd = { 'ConformInfo', 'FormatEnable', 'FormatDisable' },
+  cmd = { 'ConformInfo', 'ConformEnable', 'ConformDisable' },
   keys = {
     {
       '<leader>lf',
       function()
-        require('conform').format { async = true, lsp_fallback = true }
+        require('conform').format { async = true, lsp_format = 'fallback' }
       end,
       desc = 'Format buffer',
     },

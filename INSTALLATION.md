@@ -13,7 +13,7 @@
 ### 1. 克隆仓库
 
 ```bash
-git clone https://github.com/ethanbao27/dotfiles.git ~/dotfiles
+git clone https://github.com/yuxbao/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
@@ -25,7 +25,7 @@ cd ~/dotfiles
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 # 安装基础工具
-brew install neovim kitty starship yazi fzf git zsh neofetch fastfetch
+brew install neovim kitty starship yazi fzf fd git zsh neofetch fastfetch
 ```
 
 #### Linux (使用包管理器)
@@ -46,7 +46,7 @@ sudo pacman -S neovim kitty starship yazi fzf git zsh neofetch fastfetch
 ```bash
 # macOS
 brew install --cask font-jetbrains-mono-nerd-font
-brew install --cask font-maple-mono-nerd-font
+brew install --cask font-victor-mono-nerd-font
 brew install --cask font-hack-nerd-font
 
 # Linux
@@ -116,15 +116,17 @@ eval "$(starship init zsh)"
 echo 'eval "$(starship init zsh)"' >> ~/.zshrc
 ```
 
-#### FZF
-```bash
-# 安装 FZF 键绑定和模糊补全
-$(brew --prefix fzf)/install --all
+#### Zsh Tab 补全
 
-# 或者手动添加到 ~/.zshrc
-echo 'source <(fzf --zsh)' >> ~/.zshrc
-echo 'source <(fzf --bash)' >> ~/.zshrc
+将补全插件安装到 Oh My Zsh 的自定义插件目录，然后重新打开 Zsh。
+
+```bash
+git clone --depth=1 --branch v1.3.0 https://github.com/Aloxaf/fzf-tab.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/fzf-tab"
+git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions"
+git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting"
 ```
+
+按 `Tab` 打开候选菜单，输入文字筛选，按 `Enter` 填入候选。`Ctrl+R` 搜索 Zsh 历史。
 
 #### Neofetch
 ```bash
@@ -342,12 +344,9 @@ fastfetch --show-errors
 ## 🎨 主题配置
 
 ### 统一主题
-所有工具都支持 Everforest 主题，提供一致的视觉体验：
+Kitty 深色使用 Nord，浅色使用 Aquarium Light。`fzf` 使用终端的 16 色调色板，Neovim 的 `kitty` 主题读取同一组配色。Yazi 和 Starship 保留 Everforest。
 
-1. **Neovim**: 自动加载 Everforest 主题
-2. **Kitty**: 使用 `include everforest.conf`
-3. **Yazi**: 使用 `theme-everforest.toml`
-4. **Starship**: 使用 Everforest 配色方案
+Neovim 配置已在 0.12.7 上验证。若使用 `~/.local/bin/nvim`，Zsh 会优先使用该版本。
 
 ### 其他主题
 - **Catppuccin**: 现代的深色主题
@@ -385,13 +384,10 @@ chmod -R 644 ~/.config/*/*.toml
 chmod -R 644 ~/.config/*/*.conf
 ```
 
-#### FZF 键绑定不工作
+#### Tab 补全未启用
 ```bash
-# 确保 FZF 初始化脚本被加载
-echo $FZF_VERSION
-
-# 手动加载
-source <(fzf --zsh)
+fzf --version
+bindkey '^I'  # 预期输出 "^I" fzf-tab-complete
 ```
 
 ## 🔄 更新配置
@@ -426,7 +422,7 @@ sudo dnf upgrade neovim kitty starship yazi fzf git zsh neofetch fastfetch  # Fe
 3. 依赖项是否正确安装
 4. 查看工具的日志和错误信息
 
-你也可以在 [GitHub Issues](https://github.com/ethanbao27/dotfiles/issues) 中报告问题。
+你也可以在 [GitHub Issues](https://github.com/yuxbao/dotfiles/issues) 中报告问题。
 
 ---
 

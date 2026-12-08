@@ -17,7 +17,7 @@
 ## 🚀 Features
 
 - **🎨 Modern Neovim Configuration** - Lua-based with lazy.nvim plugin manager
-- **🌲 Everforest Theme** - Unified visual experience with eye-friendly green theme
+- **🎨 Terminal colors** - Shared palette across Kitty, Neovim, and fzf
 - **🔧 Complete LSP Support** - Python, Lua, Rust, Go, TypeScript and more
 - **📝 Code Snippets** - Intelligent snippets for multiple languages
 - **🖥️ Terminal Configuration** - Kitty terminal with Starship prompt
@@ -32,10 +32,10 @@
 - **Debugging**: nvim-dap debugger support
 - **Task Management**: overseer.nvim task runner
 - **File Browser**: oil.nvim modern file manager
-- **Themes**: Everforest, Catppuccin, Nord, etc.
+- **Theme**: Follows Kitty's light and dark palettes
 
 ### Kitty ([`./kitty/`](./kitty/))
-- **Theme Configuration**: Everforest, Mocha, and other themes
+- **Theme Configuration**: Nord in dark mode and Aquarium Light in light mode
 - **Font Support**: Multiple Nerd Font configurations
 - **Performance**: Background blur, transparency, and visual effects
 - **Keybindings**: Efficient keyboard mappings and operations
@@ -59,7 +59,7 @@
 
 ### Clone Repository
 ```bash
-git clone https://github.com/ethanbao27/dotfiles.git ~/dotfiles
+git clone https://github.com/yuxbao/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
@@ -94,11 +94,7 @@ nvim --headless "+Lazy sync" +qa
 
 ## 🎨 Themes
 
-Currently using **Everforest** theme, providing a comfortable green eye-care experience. Supported themes include:
-- Everforest (default)
-- Catppuccin
-- Nord
-- Mocha
+Kitty uses **Nord** in dark mode and **Aquarium Light** in light mode. Neovim's winbar and statusline follow Kitty, and `fzf-tab` uses the terminal palette. Yazi and Starship use Everforest.
 
 ## 📖 Installation Guide
 

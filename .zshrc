@@ -1,3 +1,7 @@
+if [[ ${TERM_PROGRAM-} == ghostty && -o interactive && -t 0 && -t 1 && -z ${ZSH_EXECUTION_STRING-} && -r ~/.config/ghost-complete/shell/init.zsh ]]; then
+  PATH="/opt/homebrew/bin:$PATH" builtin source ~/.config/ghost-complete/shell/init.zsh
+fi
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -79,9 +83,14 @@ export ZSH="$HOME/.oh-my-zsh"
 plugins=(
 git
 autojump
+golang
+fzf-tab
+zsh-autosuggestions
+zsh-syntax-highlighting
 )
-#zsh-autosuggestions
-#zsh-syntax-highlighting
+if [[ ${TERM_PROGRAM-} == ghostty && -n ${GHOST_COMPLETE_ACTIVE-} ]]; then
+  plugins=(${plugins:#(fzf-tab|zsh-autosuggestions)})
+fi
 source $ZSH/oh-my-zsh.sh
 
 
@@ -195,15 +204,15 @@ eval $(thefuck --alias)
 export GOPATH=$HOME/go
 export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
 alias vim='nvim'
-alias fzf='x fzf'
 export FZF_DEFAULT_COMMAND="fd --exclude={.git,.idea,.vscode,.sass-cache,node_modules,build} --type f"
-export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --preview '(highlight -O ansi {} || cat {}) 2> /dev/null | head -500'"
+export FZF_DEFAULT_OPTS='--color=16,fg:-1,bg:-1,fg+:-1,bg+:0,hl:4,hl+:4,prompt:4,pointer:5,marker:2,spinner:5,info:5,header:6,border:8'
 alias fcd='cd "$(find . -type d | fzf --preview="ls -la {}")"'
 alias fvi='vim "$(find . -type f | fzf --preview="cat {}")"'
 alias gcb='git branch | fzf | cut -c 3- | xargs git checkout'
 export TLDR_LANG=zh
 export PATH="/Applications/IntelliJ IDEA.app/Contents/MacOS:$PATH"
-export NVIM=/opt/homebrew/bin/nvim
+export PATH="$HOME/.local/bin:$PATH"
+export NVIM="$(command -v nvim)"
 export EDITOR='nvim'
 
 [ ! -f "$HOME/.x-cmd.root/X" ] || . "$HOME/.x-cmd.root/X" # boot up x-cmd.
@@ -264,3 +273,11 @@ export PATH="$PATH:/Applications/RustRover.app/Contents/MacOS"
 export PATH="$PATH:~/.local/share/nvim/mason/bin/bash-language-server"
 
 [ -f "/Users/baoyuxiang/.ghcup/env" ] && . "/Users/baoyuxiang/.ghcup/env" # ghcup-env
+
+zstyle ':completion:*:*:*:*:*' menu no
+zstyle ':completion:*:descriptions' format '[%d]'
+zstyle ':fzf-tab:*' use-fzf-default-opts yes
+
+if [[ ${TERM_PROGRAM-} == ghostty && -n ${GHOST_COMPLETE_ACTIVE-} && -r ~/.config/ghost-complete/shell/ghost-complete.zsh ]]; then
+  source ~/.config/ghost-complete/shell/ghost-complete.zsh
+fi

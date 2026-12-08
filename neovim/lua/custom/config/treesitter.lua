@@ -1,3 +1,8 @@
+if vim.fn.has 'nvim-0.12' == 1 then
+  local injections = vim.fn.readfile(vim.env.VIMRUNTIME .. '/queries/markdown/injections.scm')
+  vim.treesitter.query.set('markdown', 'injections', table.concat(injections, '\n'))
+end
+
 ---@diagnostic disable-next-line: missing-fields
 require('nvim-treesitter.configs').setup {
   ensure_installed = {

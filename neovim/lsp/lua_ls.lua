@@ -42,6 +42,10 @@ return {
   settings = {
     Lua = {},
   },
-  cmd = { 'lua-language-server' },
+  cmd = {
+    'lua-language-server',
+    '--logpath=' .. vim.fn.stdpath 'state' .. '/lua-language-server',
+    '--metapath=' .. vim.fn.stdpath 'cache' .. '/lua-language-server/meta',
+  },
   filetypes = { 'lua' },
 }

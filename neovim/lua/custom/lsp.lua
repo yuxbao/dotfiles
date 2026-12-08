@@ -1,122 +1,22 @@
--- LSP, qi dong!
--- Load LSP configurations from lsp/ directory
-local lsp_config_path = vim.fn.stdpath 'config' .. '/lsp'
-for _, file in ipairs(vim.fn.glob(lsp_config_path .. '/*.lua', true, true)) do
-  local module_name = file:match('([^/]+)%.lua$')
-  if module_name then
-    -- Add config directory to package.path temporarily
-    local config_path = vim.fn.stdpath 'config'
-    package.path = package.path .. ';' .. config_path .. '/?.lua;' .. config_path .. '/?/init.lua'
-    
-    local ok, config = pcall(require, 'lsp.' .. module_name)
-    if ok and config then
-      vim.lsp.config(module_name, config)
-    else
-      vim.notify('Failed to load LSP config: lsp.' .. module_name, vim.log.levels.WARN)
+vim.lsp.config('*', { capabilities = require('blink.cmp').get_lsp_capabilities() })
+
+local servers = {
+  'lua_ls', 'pyright', 'ruff', 'tsserver', 'bashls', 'clangd', 'gopls', 'rust_analyzer',
+  'jdtls', 'spring-boot-ls', 'marksman', 'texlab', 'tinymist', 'cssls', 'emmet_ls',
+  'eslint', 'stylelint', 'tailwindcss', 'astro', 'svelte', 'volar',
+}
+
+local function enable_servers()
+  for _, name in ipairs(servers) do
+    local config = vim.lsp.config[name]
+    if config and (type(config.cmd) == 'function' or (config.cmd and vim.fn.executable(config.cmd[1]) == 1)) then
+      vim.lsp.enable(name)
     end
   end
 end
 
--- Enable LSP servers based on file type
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'rust',
-  callback = function()
-    vim.defer_fn(function()
-      vim.lsp.enable('rust_analyzer')
-    end, 100)
-  end,
-})
-
--- Enable LSP servers with a delay to ensure proper loading
-vim.api.nvim_create_autocmd('VimEnter', {
-  callback = function()
-    vim.defer_fn(function()
-      -- Enable common LSP servers
-      vim.lsp.enable('rust_analyzer')
-      vim.lsp.enable('clangd')
-      vim.lsp.enable('gopls')
-      vim.lsp.enable('bashls')
-      vim.lsp.enable('tsserver')
-      vim.lsp.enable('lua_ls')
-      vim.lsp.enable('pylsp')
-      vim.lsp.enable('ruff')
-    end, 500)
-  end,
-})
-
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = {'python'},
-  callback = function()
-    vim.defer_fn(function()
-      vim.lsp.enable('pylsp')
-      vim.lsp.enable('ruff')
-    end, 100)
-  end,
-})
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = {'javascript', 'javascriptreact', 'typescript', 'typescriptreact'},
-  callback = function()
-    vim.defer_fn(function()
-      vim.lsp.enable('tsserver')
-    end, 100)
-  end,
-})
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'lua',
-  callback = function()
-    vim.defer_fn(function()
-      vim.lsp.enable('lua_ls')
-    end, 100)
-  end,
-})
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = {'c', 'cpp', 'objc', 'objcpp', 'cuda', 'proto'},
-  callback = function()
-    vim.defer_fn(function()
-      vim.lsp.enable('clangd')
-    end, 100)
-  end,
-})
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = {'go', 'gomod', 'gowork'},
-  callback = function()
-    vim.defer_fn(function()
-      vim.lsp.enable('gopls')
-    end, 100)
-  end,
-})
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = {'sh', 'bash'},
-  callback = function()
-    vim.defer_fn(function()
-      vim.lsp.enable('bashls')
-    end, 100)
-  end,
-})
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'tex',
-  callback = function()
-    vim.defer_fn(function()
-      vim.lsp.enable('texlab')
-    end, 100)
-  end,
-})
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'markdown',
-  callback = function()
-    vim.defer_fn(function()
-      vim.lsp.enable('marksman')
-    end, 100)
-  end,
-})
+enable_servers()
+require('mason-registry'):on('package:install:success', vim.schedule_wrap(enable_servers))
 
 -- Define LSP-related keymaps
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -180,13 +80,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
     -- folding
     local client = vim.lsp.get_client_by_id(event.data.client_id)
-    if client and client.supports_method 'textDocument/foldingRange' then
+    if client and client:supports_method('textDocument/foldingRange', event.buf) then
       local win = vim.api.nvim_get_current_win()
       vim.wo[win][0].foldexpr = 'v:lua.vim.lsp.foldexpr()'
     end
 
     -- Inlay hint
-    if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
+    if client and client:supports_method('textDocument/inlayHint', event.buf) then
       -- vim.lsp.inlay_hint.enable()
       vim.keymap.set('n', '<leader>th', function()
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
@@ -194,19 +94,22 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
 
     -- Highlight words under cursor
-    if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) and vim.bo.filetype ~= 'bigfile' then
-      local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
-      vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
-        buffer = event.buf,
-        group = highlight_augroup,
-        callback = vim.lsp.buf.document_highlight,
-      })
+    if client and client:supports_method('textDocument/documentHighlight', event.buf) and vim.bo[event.buf].filetype ~= 'bigfile' then
+      -- Delay enabling document highlight to ensure file is fully loaded
+      vim.defer_fn(function()
+        local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
+        vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
+          buffer = event.buf,
+          group = highlight_augroup,
+          callback = vim.lsp.buf.document_highlight,
+        })
 
-      vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
-        buffer = event.buf,
-        group = highlight_augroup,
-        callback = vim.lsp.buf.clear_references,
-      })
+        vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
+          buffer = event.buf,
+          group = highlight_augroup,
+          callback = vim.lsp.buf.clear_references,
+        })
+      end, 500)
 
       vim.api.nvim_create_autocmd('LspDetach', {
         group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
@@ -241,10 +144,10 @@ vim.diagnostic.config {
   },
 }
 
-local api, lsp = vim.api, vim.lsp
+local api = vim.api
 api.nvim_create_user_command('LspInfo', ':checkhealth vim.lsp', { desc = 'Alias to `:checkhealth vim.lsp`' })
 api.nvim_create_user_command('LspLog', function()
-  vim.cmd(string.format('tabnew %s', lsp.get_log_path()))
+  vim.cmd.tabnew(vim.fn.fnameescape(vim.lsp.log.get_filename()))
 end, {
   desc = 'Opens the Nvim LSP client log.',
 })

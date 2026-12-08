@@ -1,4 +1,3 @@
-vim.lsp.enable 'texlab'
 vim.keymap.set('n', '<leader>lb', function()
   Snacks.picker.grep_buffers {
     finder = 'grep',

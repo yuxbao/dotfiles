@@ -21,7 +21,7 @@
 ## 🚀 特性
 
 - **🎨 现代化 Neovim 配置** - 基于 Lua，使用 lazy.nvim 插件管理器
-- **🌲 Everforest 主题** - 统一的视觉体验，护眼的绿色主题
+- **🎨 终端配色** - Kitty、Neovim 和 fzf 共用配色
 - **🔧 完整的 LSP 支持** - Python、Lua、Rust、Go、TypeScript 等语言
 - **📝 代码片段** - 支持多种语言的智能代码片段
 - **🖥️ 终端配置** - Kitty 终端与 Starship 提示符
@@ -44,10 +44,10 @@
 - **调试功能**: nvim-dap 调试器支持
 - **任务管理**: overseer.nvim 任务运行器
 - **文件浏览**: oil.nvim 现代文件管理器
-- **主题**: Everforest、Catppuccin、Nord 等主题
+- **主题**: 跟随 Kitty 的深浅色配色
 
 ### Kitty ([`./kitty/`](./kitty/))
-- **主题配置**: Everforest、Mocha 等主题
+- **主题配置**: 深色 Nord，浅色 Aquarium Light
 - **字体支持**: 多种 Nerd Font 字体配置
 - **性能优化**: 背景模糊、透明度等视觉效果
 - **快捷键**: 高效的键盘映射和操作
@@ -81,7 +81,7 @@
 
 ### 克隆仓库
 ```bash
-git clone https://github.com/ethanbao27/dotfiles.git ~/dotfiles
+git clone https://github.com/yuxbao/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
@@ -127,11 +127,7 @@ nvim --headless "+Lazy sync" +qa
 
 ## 🎨 主题
 
-当前使用 **Everforest** 主题，提供舒适的绿色护眼体验。支持的主题包括：
-- Everforest (默认)
-- Catppuccin
-- Nord
-- Mocha
+Kitty 深色使用 **Nord**，浅色使用 **Aquarium Light**。Neovim 的路径栏和状态栏跟随 Kitty，`fzf-tab` 使用终端调色板。Yazi 和 Starship 使用 Everforest。
 
 ## 📖 安装指南
 

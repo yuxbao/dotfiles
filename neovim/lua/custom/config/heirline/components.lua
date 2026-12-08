@@ -1,37 +1,3 @@
-local everforest_palette = {
-  bg0    = "#2d353b", -- hard background
-  bg1    = "#343f44",
-  bg2    = "#3d484d",
-  fg     = "#d3c6aa",
-  red    = "#e67e80",
-  orange = "#e69875",
-  yellow = "#d8a657",
-  green  = "#a7c080",
-  aqua   = "#83c092",
-  blue   = "#7fbbb3",
-  purple = "#d699b6",
-  grey   = "#859289",
-}
-
--- local nord_palette = {
---   bg0    = "#2E3440",
---   bg1    = "#3B4252",
---   bg2    = "#434C5E",
---   bg3    = "#4C566A",
---   fg     = "#D8DEE9",
---   red    = "#BF616A",
---   orange = "#D08770",
---   yellow = "#EBCB8B",
---   green  = "#A3BE8C",
---   aqua   = "#88C0D0",
---   blue   = "#81A1C1",
---   purple = "#B48EAD",
---   grey   = "#616E88",
--- }
-
--- local palette = require('catppuccin.palettes').get_palette 'mocha'
-local palette = everforest_palette
-
 local utils = require 'heirline.utils'
 local conditions = require 'heirline.conditions'
 local icons = require 'custom.ui.icons'
@@ -81,7 +47,7 @@ M.ScrollBar = {
     local i = math.floor((curr_line - 1) / lines * #self.sbar) + 1
     return string.rep(self.sbar[i], 2)
   end,
-  hl = { fg = palette.yellow, bg = palette.base },
+  hl = { fg = 'kitty_yellow' },
 }
 
 -- Spacing providers
@@ -140,20 +106,20 @@ M.Mode = {
       t = '',
     },
     mode_colors = {
-      n = palette.blue,
-      nt = palette.red,
-      i = palette.green,
-      v = palette.mauve,
-      V = palette.mauve,
-      ['\22'] = palette.mauve,
-      c = palette.red,
-      s = palette.pink,
-      S = palette.pink,
-      ['\19'] = palette.pink,
-      R = palette.peach,
-      r = palette.peach,
-      ['!'] = palette.red,
-      t = palette.green,
+      n = 'kitty_blue',
+      nt = 'kitty_red',
+      i = 'kitty_green',
+      v = 'kitty_mauve',
+      V = 'kitty_mauve',
+      ['\22'] = 'kitty_mauve',
+      c = 'kitty_red',
+      s = 'kitty_pink',
+      S = 'kitty_pink',
+      ['\19'] = 'kitty_pink',
+      R = 'kitty_peach',
+      r = 'kitty_peach',
+      ['!'] = 'kitty_red',
+      t = 'kitty_green',
     },
   },
   provider = function(self)
@@ -161,7 +127,7 @@ M.Mode = {
   end,
   hl = function(self)
     local mode = self.mode:sub(1, 1) -- get only the first mode character
-    return { fg = palette.base, bg = self.mode_colors[mode], bold = true }
+    return { fg = 'kitty_base', bg = self.mode_colors[mode], bold = true }
   end,
   update = {
     'ModeChanged',
@@ -185,15 +151,15 @@ M.MacroRecording = {
     end,
     {
       provider = '󰻃 ',
-      hl = { fg = palette.maroon },
+      hl = { fg = 'kitty_maroon' },
     },
     {
       provider = function(self)
         return self.reg_recording
       end,
-      hl = { fg = palette.maroon, italic = false, bold = true },
+      hl = { fg = 'kitty_maroon', italic = false, bold = true },
     },
-    hl = { fg = palette.text, bg = palette.base },
+    hl = { fg = 'kitty_text' },
   },
   update = { 'RecordingEnter', 'RecordingLeave' },
 } -- MacroRecording
@@ -209,7 +175,7 @@ M.LSPActive = {
     end
     return table.concat(names, ',')
   end,
-  hl = { fg = palette.surface1, bold = false },
+  hl = { fg = 'kitty_surface1', bold = false },
   -- on_click = {
   --   name = 'heirline_lsp',
   --   callback = function()
@@ -244,11 +210,11 @@ M.CodeiumStatus = {
   end,
   hl = function(self)
     if self.codeium_status == ' ON' then
-      return { fg = palette.green }
+      return { fg = 'kitty_green' }
     elseif self.codeium_status == ' OFF' then
-      return { fg = palette.gray }
+      return { fg = 'kitty_gray' }
     else
-      return { fg = palette.maroon }
+      return { fg = 'kitty_maroon' }
     end
   end,
 }
@@ -262,7 +228,7 @@ M.Git = {
     self.has_changes = self.status_dict.added ~= 0 or self.status_dict.removed ~= 0 or self.status_dict.changed ~= 0
   end,
 
-  hl = { fg = palette.flamingo },
+  hl = { fg = 'kitty_flamingo' },
 
   { -- git branch name
     provider = function(self)
@@ -381,7 +347,7 @@ M.FileIcon = {
     if self.is_active then
       return { fg = self.icon_color }
     else
-      return { fg = palette.surface2 }
+      return { fg = 'kitty_surface2' }
     end
   end,
 }
@@ -395,7 +361,7 @@ M.FileName = {
   end,
   hl = function(self)
     return {
-      fg = self.is_active and palette.text or palette.surface2,
+      fg = self.is_active and 'kitty_text' or 'kitty_surface2',
       bold = self.is_active or self.is_visible,
       italic = self.is_active,
     }
@@ -421,7 +387,7 @@ M.FilePath = {
   end,
   hl = function(self)
     return {
-      fg = self.is_active and palette.text or palette.subtext0,
+      fg = self.is_active and 'kitty_text' or 'kitty_subtext0',
       bold = self.is_active or self.is_visible,
       italic = self.is_active,
     }
@@ -439,7 +405,7 @@ M.FileFlags = {
     end,
     provider = '   ',
     hl = function(self)
-      return { fg = palette.text, bold = self.is_active }
+      return { fg = 'kitty_text', bold = self.is_active }
     end,
   },
   {
@@ -454,7 +420,7 @@ M.FileFlags = {
         return ' '
       end
     end,
-    hl = { fg = palette.text },
+    hl = { fg = 'kitty_text' },
   },
 }
 
@@ -490,7 +456,7 @@ M.FileNameBlock = {
     local bufnr = self.bufnr and self.bufnr or 0
     self.filename = vim.api.nvim_buf_get_name(bufnr)
   end,
-  hl = { fg = palette.text },
+  hl = { fg = 'kitty_text' },
   M.FileIcon,
   M.FileName,
   M.FileFlags,
@@ -501,7 +467,7 @@ M.FilePathBlock = {
     local bufnr = self.bufnr and self.bufnr or 0
     self.filename = vim.api.nvim_buf_get_name(bufnr)
   end,
-  hl = { fg = palette.text },
+  hl = { fg = 'kitty_text' },
   M.FileIcon,
   M.FileName,
   M.FileFlags,
@@ -537,11 +503,11 @@ M.SearchOccurrence = {
   condition = function()
     return vim.v.hlsearch == 1
   end,
-  hl = { fg = palette.sky },
+  hl = { fg = 'kitty_sky' },
   provider = function()
     local sinfo = vim.fn.searchcount { maxcount = 0 }
-    local search_stat = sinfo.incomplete > 0 and ' [?/?]' or
-        sinfo.total > 0 and (' [%s/%s]'):format(sinfo.current, sinfo.total) or ''
+    local search_stat = (sinfo.incomplete or 0) > 0 and ' [?/?]' or
+        (sinfo.total or 0) > 0 and (' [%s/%s]'):format(sinfo.current, sinfo.total) or ''
     return search_stat
   end,
 }
@@ -550,7 +516,7 @@ M.SimpleIndicator = {
   condition = function()
     return vim.g.simple_indicator_on
   end,
-  hl = { fg = palette.sky },
+  hl = { fg = 'kitty_sky' },
   provider = '',
 }
 
@@ -565,7 +531,7 @@ M.LspProgress = {
       vim.cmd 'redrawstatus'
     end),
   },
-  hl = { fg = palette.surface1, bold = false },
+  hl = { fg = 'kitty_surface1', bold = false },
 }
 
 return M

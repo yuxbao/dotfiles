@@ -30,7 +30,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 使用 Neovim 内置 LSP 客户端
 - LSP 服务器配置在 `lsp/` 目录
 - 文件类型特定的 LSP 在 `after/ftplugin/` 中启用
-- 支持的语言：Python (pylsp, ruff), Lua (lua_ls), C/C++ (clangd), Rust (rust_analyzer), Go (gopls), TypeScript/JavaScript, Bash 等
+- 支持的语言：
+  - **前端开发**：Vue (volar), React (tsserver), Tailwind CSS, Svelte, Astro, CSS/SCSS/LESS
+  - **框架支持**：Nuxt.js (nuxtls), Next.js (nextls)
+  - **后端开发**：Python (pylsp, ruff), Lua (lua_ls), C/C++ (clangd), Rust (rust_analyzer), Go (gopls), Java (jdtls), Spring Boot (spring-boot-ls)
+  - **其他**：TypeScript/JavaScript (tsserver), Bash (bashls), LaTeX (texlab), Markdown (marksman)
 
 ### 代码格式化
 - 使用 conform.nvim 进行代码格式化
@@ -77,6 +81,15 @@ nvim --checkhealth
 
 # 查看 LSP 日志
 :LspLog
+
+# 查看所有 LSP 服务器
+:LspInfo
+
+# 停止所有 LSP 服务器
+:LspStop
+
+# 启动特定 LSP 服务器
+:LspStart <server_name>
 ```
 
 ### 代码操作
@@ -115,6 +128,20 @@ nvim --checkhealth
 - 使用 pylsp + ruff 组合
 - 支持 Snakemake 和 Ganga 框架
 - 提供交互式 Python 运行模板
+
+### 前端开发
+- **Vue 开发**：使用 volar 语言服务器，支持 Vue 3
+- **React 开发**：使用 tsserver，支持 TypeScript
+- **样式开发**：支持 CSS/SCSS/LESS，集成 Tailwind CSS
+- **框架支持**：Nuxt.js 和 Next.js 专用语言服务器
+- **代码检查**：ESLint + Stylelint 组合
+- **Emmet 支持**：HTML/CSS 快速编码
+
+### Java/Spring Boot 开发
+- **Java 开发**：使用 jdtls (Eclipse JDT)
+- **Spring Boot**：专用语言服务器支持
+- **构建工具**：支持 Maven 和 Gradle
+- **代码生成**：自动生成构造器、getter/setter 等
 
 ### LaTeX 支持
 - 使用 vimtex 插件

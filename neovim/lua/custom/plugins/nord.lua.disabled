@@ -1,0 +1,93 @@
+-- lua/custom/plugins/nord.lua
+return {
+    "shaunsingh/nord.nvim",
+    priority = 1000, -- 提前加载
+    init = function()
+        -- 透明背景、样式偏好（nord.nvim 的内建选项）
+        vim.g.nord_disable_background = true
+        vim.g.nord_italic = false
+        vim.g.nord_borders = true
+
+        vim.cmd.colorscheme("nord")
+        vim.cmd.hi("Comment gui=none")
+
+        -- 使用 autocmd 在主题加载完成后设置 WinBar 背景为透明
+        vim.api.nvim_create_autocmd("ColorScheme", {
+            pattern = "nord",
+            callback = function()
+                -- 修复 WinBar 背景色
+                vim.api.nvim_set_hl(0, "WinBar", { bg = "none", bold = true })
+                vim.api.nvim_set_hl(0, "WinBarNC", { bg = "none", bold = true })
+
+                -- 同时修复其他可能影响文件路径显示的高亮组
+                vim.api.nvim_set_hl(0, "StatusLine", { bg = "none" })
+                vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "none" })
+                vim.api.nvim_set_hl(0, "TabLine", { bg = "none" })
+                vim.api.nvim_set_hl(0, "TabLineFill", { bg = "none" })
+
+                -- 确保所有可能影响 heirline 组件的高亮组都没有背景色
+                vim.api.nvim_set_hl(0, "Heirline", { bg = "none" })
+                vim.api.nvim_set_hl(0, "HeirlineInactive", { bg = "none" })
+            end,
+        })
+
+        -- 立即执行一次
+        vim.api.nvim_set_hl(0, "WinBar", { bg = "none", bold = true })
+        vim.api.nvim_set_hl(0, "WinBarNC", { bg = "none", bold = true })
+        vim.api.nvim_set_hl(0, "StatusLine", { bg = "none" })
+        vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "none" })
+        vim.api.nvim_set_hl(0, "TabLine", { bg = "none" })
+        vim.api.nvim_set_hl(0, "TabLineFill", { bg = "none" })
+    end,
+    config = function()
+        -- 把调色板放在 config 内，避免作用域问题
+        local p = {
+            bg0    = "#2E3440",
+            bg1    = "#3B4252",
+            bg2    = "#434C5E",
+            bg3    = "#4C566A",
+            fg     = "#D8DEE9",
+            red    = "#BF616A",
+            orange = "#D08770",
+            yellow = "#EBCB8B",
+            green  = "#A3BE8C",
+            aqua   = "#88C0D0",
+            blue   = "#81A1C1",
+            purple = "#B48EAD",
+            grey   = "#616E88",
+        }
+
+        local set_hl = vim.api.nvim_set_hl
+
+        -- 类似你在 catppuccin 的 highlight_overrides
+        set_hl(0, "CursorLineNr", { fg = p.yellow })
+        set_hl(0, "TelescopeSelection", { bg = p.bg2 })
+        set_hl(0, "TelescopeSelectionCaret", { fg = p.yellow, bg = p.bg2 })
+        set_hl(0, "TelescopePromptPrefix", { fg = p.yellow })
+
+        -- 添加 mini.icons 需要的高亮组
+        set_hl(0, "MiniIconsAzure", { fg = p.blue })
+        set_hl(0, "MiniIconsBlue", { fg = p.blue })
+        set_hl(0, "MiniIconsCyan", { fg = p.aqua })
+        set_hl(0, "MiniIconsGreen", { fg = p.green })
+        set_hl(0, "MiniIconsGrey", { fg = p.grey })
+        set_hl(0, "MiniIconsOrange", { fg = p.orange })
+        set_hl(0, "MiniIconsPurple", { fg = p.purple })
+        set_hl(0, "MiniIconsRed", { fg = p.red })
+        set_hl(0, "MiniIconsYellow", { fg = p.yellow })
+
+        -- 强制设置 WinBar 背景为透明，避免黑色背景
+        set_hl(0, "WinBar", { bg = "none", bold = true })
+        set_hl(0, "WinBarNC", { bg = "none", bold = true })
+
+        -- 如果开启透明背景，再把 Normal/NormalFloat 的 bg 清掉更干净
+        if vim.g.nord_disable_background then
+            set_hl(0, "Normal", { bg = "none" })
+            set_hl(0, "NormalFloat", { bg = "none" })
+            set_hl(0, "SignColumn", { bg = "none" })
+            set_hl(0, "NeoTreeNormal", { bg = "none" })
+        end
+    end,
+}
+
+-- return {}
