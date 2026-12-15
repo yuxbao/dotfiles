@@ -1,8 +1,8 @@
 # Flat Mascot Avatars
 
-A prompt template for drawing a coordinated cast of chibi avatars. Give each role a distinctive silhouette, a simple prop, and its own solid background color.
+A reusable prompt template for a coordinated cast of cute chibi avatars. Give each character a distinct role, silhouette, and simple prop, then choose a solid background color for each one.
 
-![Flat Mascot Avatars. Nine chibi bot portraits on colorful backgrounds, each identified by role.](assets/avatar-showcase.png)
+![Nine coordinated chibi avatars with distinct roles and customizable solid-color backgrounds.](assets/avatar-showcase.png)
 
 ## Install
 
@@ -12,8 +12,8 @@ npx skills add yuxbao/dotfiles --skill flat-mascot-avatars
 
 ## Try it
 
-Ask for one avatar or a matching set, and specify the roles and any colors you want to use. For example:
+Ask for one avatar or a matching set, and specify the roles, visual cues, and background colors you want. For example:
 
-> Use flat-mascot-avatars to draw a software architect with an apricot-gold bob, a folded route map, and a solid seafoam background (#A9DDD8).
+> Use flat-mascot-avatars to draw a cute chibi software architect with an apricot-gold bob, a folded route map, and a solid seafoam background (#A9DDD8).
 
-The showcase combines nine portraits generated individually with GPT Image 2. The same prompt structure carries across the set. Each portrait uses its own role cues and background color. See [SKILL.md](SKILL.md) for the full template.
+The showcase uses nine separately generated bot avatars to demonstrate the template. Backgrounds are customizable. See [SKILL.md](SKILL.md) for the prompt structure and guidance.
